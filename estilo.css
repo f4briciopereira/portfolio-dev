@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Onest";
+  src: url("./fontes/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Cores e fonte do projeto. O Tailwind cria as classes a partir daqui:
+   --color-azul vira bg-azul, text-azul, border-azul... */
+@theme {
+  --font-sans: "Onest", Arial, sans-serif;
+
+  --color-fundo: #f5f6f3;
+  --color-tinta: #0f1219;
+  --color-cinza: #585d6a;
+  --color-azul: #2541f0;
+  --color-limao: #cdf545;
+}
+
+:root {
+  --lado: max(4vw, calc((100vw - 1440px) / 2)); /* respiro nas laterais */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-fundo);
+  }
+
+  body {
+    color: var(--color-tinta);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  section {
+    scroll-margin-top: 4.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-azul);
+    outline-offset: 4px;
+  }
+
+  /* Azul sobre azul não apareceria. */
+  #contato :focus-visible {
+    outline-color: var(--color-limao);
+  }
+}
+
+/* No computador, os cartões grudam no topo e um passa por cima do outro */
+@media (width >= 64rem) and (height >= 44rem) {
+  .empilha {
+    position: sticky;
+    top: calc(5.5rem + var(--ordem) * 0.9rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
